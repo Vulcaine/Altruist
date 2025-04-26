@@ -16,11 +16,6 @@ limitations under the License.
 
 namespace Altruist;
 
-public interface IPlayerService
-{
-    Task<PlayerEntity> GetPlayerAsync(string id);
-}
-
 public interface IFactory<TType>
 {
     TType Get(SupportedBackplane backplane);
