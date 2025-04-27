@@ -15,11 +15,21 @@ limitations under the License.
 */
 
 using Altruist;
+using Altruist.Gaming;
 using Altruist.Web;
+using Microsoft.Extensions.DependencyInjection;
 using Portals;
+using SimpleGame.Entities;
+using SimpleGame.Services;
 
-AltruistBuilder.Create(args, setup => setup.AddGamingSupport())
+AltruistBuilder.Create(args, setup =>
+{
+    setup.AddSingleton<IMovementService<SimpleSpaceship>, SimpleForwardMovementService>();
+
+    return setup.AddGamingSupport();
+})
     .NoEngine()
-    .WithWebsocket(setup => setup.MapPortal<SimpleGamePortal>("/game"))
+    .WithWebsocket(setup =>
+    setup.MapPortal<SimpleGamePortal>("/game").MapPortal<SimpleMovementPortal>("/game"))
     .WebApp()
     .StartServer();
