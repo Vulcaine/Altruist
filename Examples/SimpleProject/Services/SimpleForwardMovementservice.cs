@@ -16,15 +16,17 @@ limitations under the License.
 
 using Altruist;
 using Altruist.Gaming;
+using Altruist.Gaming.Movement;
 using Altruist.Physx;
 using Microsoft.Extensions.Logging;
 using SimpleGame.Entities;
 
 namespace SimpleGame.Services;
 
+[Service(typeof(IMovementService<SimpleSpaceship>))]
 public class SimpleForwardMovementService : ForwardSpacehipMovementService<SimpleSpaceship>
 {
-    public SimpleForwardMovementService(IPortalContext context, IPlayerService<SimpleSpaceship> playerService, MovementPhysx physx, ICacheProvider cacheProvider, ILoggerFactory loggerFactory) : base(context, playerService, physx, cacheProvider, loggerFactory)
+    public SimpleForwardMovementService(IPlayerService<SimpleSpaceship> playerService, MovementPhysx physx, ICacheProvider cacheProvider, ILoggerFactory loggerFactory) : base(playerService, physx, cacheProvider, loggerFactory)
     {
     }
 }
