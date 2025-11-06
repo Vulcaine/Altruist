@@ -1,7 +1,10 @@
+using Altruist.Physx.Contracts;
+using Altruist.Physx.TwoD;
+
 namespace Altruist.Gaming.TwoD
 {
-    [Service(typeof(GameWorldCoordinator2D))]
-    public class GameWorldCoordinator2D
+    [Service(typeof(IGameWorldCoordinator))]
+    public class GameWorldCoordinator2D : IGameWorldCoordinator
     {
         private readonly Dictionary<int, GameWorldManager2D> _worlds = new();
         private readonly IWorldPartitioner2D _partitioner;
@@ -16,12 +19,12 @@ namespace Altruist.Gaming.TwoD
         /// <summary>
         /// Adds a new game world and initializes it.
         /// </summary>
-        public virtual void AddWorld(WorldIndex2D index)
+        public virtual void AddWorld(WorldIndex2D index, IPhysxWorld2D physx2D)
         {
             if (_worlds.ContainsKey(index.Index))
                 throw new InvalidOperationException($"World {index.Index} already exists.");
 
-            var manager = new GameWorldManager2D(index, _partitioner, _cache);
+            var manager = new GameWorldManager2D(index, physx2D, _partitioner, _cache);
             manager.Initialize();
             _worlds[index.Index] = manager;
         }
@@ -63,6 +66,15 @@ namespace Altruist.Gaming.TwoD
         }
 
         public bool Empty() => _worlds.Count == 0;
+
+        public void AddWorld(IWorldIndex index, IPhysxWorld physx2D)
+        {
+            if (index is not WorldIndex2D)
+                throw new ArgumentException("World index must be of type WorldIndex2D", nameof(index));
+            if (physx2D is not IPhysxWorld2D)
+                throw new ArgumentException("Physx world must be of type IPhysxWorld2D", nameof(physx2D));
+            AddWorld((WorldIndex2D)index, (IPhysxWorld2D)physx2D);
+        }
     }
 
 }
