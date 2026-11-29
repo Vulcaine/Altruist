@@ -27,5 +27,6 @@
   <ItemGroup Condition="'$(UseLocalProjects)' != 'true'">
     <PackageReference Include="Altruist" Version="*-*" />
     <PackageReference Include="Altruist.Physx" Version="*-*" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="15.1.0" />
   </ItemGroup>
 </Project>
