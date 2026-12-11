@@ -14,6 +14,8 @@ export * as IdMask32 from './idMask32.ts';
 export { OverlapLatch32, OverlapLatch } from './overlapLatch.ts';
 export * as Countdown from './countdown.ts';
 export { TimerSet } from './timerSet.ts';
+export { TickTimeline, TickTimelineBuilder } from './tickTimeline.ts';
+export type { TickTimelinePosition } from './tickTimeline.ts';
 export { ButtonEdges, InputLatch } from './inputLatch.ts';
 export * as Stick from './stick.ts';
 export { EntityRegistry } from './entityRegistry.ts';

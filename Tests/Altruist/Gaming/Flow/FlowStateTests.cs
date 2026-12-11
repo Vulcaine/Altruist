@@ -666,4 +666,43 @@ public class FlowStateTests
         }
         seen.Should().Contain(x => x < 0, "B ran after its delay");
     }
+
+    private static readonly TickTimeline<string> Timeline = TickTimeline<string>.Builder()
+        .Phase("windup", 2)
+        .Phase("skipped", 0)
+        .Repeat(2, g => g.Phase("aim", 3).Phase("fire", 1))
+        .Phase("recover", 4)
+        .Build();
+
+    [Fact]
+    public void Tick_timeline_sums_every_phase_repeats_included()
+    {
+        Timeline.Total.Should().Be(2 + 2 * (3 + 1) + 4);
+    }
+
+    [Fact]
+    public void Tick_timeline_places_a_tick_in_its_phase_and_round()
+    {
+        Timeline.At(0).Should().Be(new TickTimelinePosition<string>("windup", 0, 0, 2));
+        Timeline.At(0).Share.Should().Be(0.5f);
+        Timeline.At(2).Should().Be(new TickTimelinePosition<string>("aim", 0, 0, 3));
+        Timeline.At(5).Should().Be(new TickTimelinePosition<string>("fire", 0, 0, 1));
+        Timeline.At(8).Should().Be(new TickTimelinePosition<string>("aim", 1, 2, 3));
+        Timeline.At(8).Share.Should().Be(1f);
+        Timeline.At(13).Should().Be(new TickTimelinePosition<string>("recover", 0, 3, 4));
+    }
+
+    [Fact]
+    public void Tick_timeline_clamps_ticks_outside_the_run()
+    {
+        Timeline.At(-3).Should().Be(Timeline.At(0));
+        Timeline.At(Timeline.Total + 5).Should().Be(Timeline.At(Timeline.Total - 1));
+    }
+
+    [Fact]
+    public void Tick_timeline_rejects_a_run_without_ticks()
+    {
+        var build = () => TickTimeline<string>.Builder().Phase("a", 0).Build();
+        build.Should().Throw<InvalidOperationException>();
+    }
 }

@@ -17,6 +17,8 @@ describe('math: Scalar', () => {
       same(Scalar.lerp(a, b, c), a + (b - a) * c);
       same(Scalar.inverseLerp(a, b, c), (c - a) / (b - a));
       same(Scalar.pow01(a, 1.7), Math.pow(inlineClamp(a, 0, 1), 1.7));
+      const s = inlineClamp(a, 0, 1);
+      same(Scalar.smoothstep(a), s * s * (3 - 2 * s));
       same(Scalar.roundHalfUp(a), Math.round(a));
       same(Scalar.quantize(a / 40), Math.round(inlineClamp(a / 40, -1, 1) * 127) / 127);
     }
@@ -119,6 +121,17 @@ describe('math: DeterministicRandom (golden values shared with the C# tests)', (
     const before = r.state;
     assert.equal(r.jitter(0), 0);
     assert.equal(r.state, before);
+  });
+  it('pickDistinct is golden and draws once per pick', () => {
+    assert.deepEqual(new DeterministicRandom(42).pickDistinct(4, 8), [4, 3, 1, 6]);
+    assert.deepEqual(new DeterministicRandom(7).pickDistinct(3, 5), [1, 4, 2]);
+    assert.deepEqual(new DeterministicRandom(-7).pickDistinct(8, 8), [4, 1, 0, 2, 7, 3, 6, 5]);
+    assert.deepEqual(new DeterministicRandom(0).pickDistinct(10, 4), [2, 0, 1, 3]);
+    const a = new DeterministicRandom(3);
+    const b = new DeterministicRandom(3);
+    a.pickDistinct(3, 9);
+    for (let i = 0; i < 3; i++) b.nextUint();
+    assert.equal(a.state, b.state);
   });
 });
 

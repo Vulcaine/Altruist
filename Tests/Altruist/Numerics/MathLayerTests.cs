@@ -38,6 +38,8 @@ public class MathLayerTests
             Same(Scalar.Lerp(a, b, c), a + (b - a) * c);
             Same(Scalar.InverseLerp(a, b, c), (c - a) / (b - a));
             Same(Scalar.Pow01(a, 1.7f), DeterministicMath.Pow(Math.Clamp(a, 0, 1), 1.7f));
+            var s = InlineClamp(a, 0, 1);
+            Same(Scalar.SmoothStep(a), s * s * (3 - 2 * s));
             Same(Scalar.RoundHalfUp(a), MathF.Floor(a + 0.5f));
             Same(Scalar.Quantize(a / 40f), MathF.Round(InlineClamp(a / 40f, -1, 1) * 127) / 127f);
         }
@@ -230,6 +232,26 @@ public class MathLayerTests
         r.Gaussian().Should().Be((float)0.45177824376150966);
         r.Jitter(3).Should().Be(-3);
         r.Chance(0.5).Should().BeFalse();
+    }
+
+    [Theory]
+    [InlineData(42, 4, 8, new[] { 4, 3, 1, 6 })]
+    [InlineData(7, 3, 5, new[] { 1, 4, 2 })]
+    [InlineData(-7, 8, 8, new[] { 4, 1, 0, 2, 7, 3, 6, 5 })]
+    [InlineData(0, 10, 4, new[] { 2, 0, 1, 3 })]
+    public void Random_pick_distinct_is_golden(int seed, int count, int total, int[] picks)
+    {
+        new DeterministicRandom(seed).PickDistinct(count, total).Should().Equal(picks);
+    }
+
+    [Fact]
+    public void Random_pick_distinct_draws_once_per_pick()
+    {
+        var a = new DeterministicRandom(3);
+        var b = new DeterministicRandom(3);
+        a.PickDistinct(3, 9);
+        for (var i = 0; i < 3; i++) b.NextUInt();
+        a.State.Should().Be(b.State);
     }
 
     [Fact]
