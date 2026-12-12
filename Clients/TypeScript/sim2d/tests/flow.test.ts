@@ -22,6 +22,7 @@ import {
   StateMachineBuilder,
   Stick,
   TickPipeline,
+  TickTimeline,
   TimerSet,
   UtilitySelector,
 } from '../src/flow/index.ts';
@@ -829,5 +830,32 @@ describe('flow: StateMachine', () => {
     assert.equal(one.timeInState, 0);
     assert.equal(enters, 2 + 2);
     assert.equal(exits, 3);
+  });
+});
+
+describe('flow: TickTimeline', () => {
+  const timeline = TickTimeline.builder<string>()
+    .phase('windup', 2)
+    .phase('skipped', 0)
+    .repeat(2, (g) => g.phase('aim', 3).phase('fire', 1))
+    .phase('recover', 4)
+    .build();
+  it('sums every phase, repeats included', () => {
+    assert.equal(timeline.total, 2 + 2 * (3 + 1) + 4);
+  });
+  it('places a tick in its phase and round', () => {
+    assert.deepEqual(timeline.at(0), { phase: 'windup', round: 0, elapsed: 0, length: 2, share: 0.5 });
+    assert.deepEqual(timeline.at(2), { phase: 'aim', round: 0, elapsed: 0, length: 3, share: 1 / 3 });
+    assert.deepEqual(timeline.at(5), { phase: 'fire', round: 0, elapsed: 0, length: 1, share: 1 });
+    assert.deepEqual(timeline.at(8), { phase: 'aim', round: 1, elapsed: 2, length: 3, share: 1 });
+    assert.deepEqual(timeline.at(13), { phase: 'recover', round: 0, elapsed: 3, length: 4, share: 1 });
+  });
+  it('clamps ticks outside the run', () => {
+    assert.deepEqual(timeline.at(-3), timeline.at(0));
+    assert.deepEqual(timeline.at(timeline.total + 5), timeline.at(timeline.total - 1));
+  });
+  it('rejects a run without ticks and fractional ticks', () => {
+    assert.throws(() => TickTimeline.builder<string>().phase('a', 0).build(), RangeError);
+    assert.throws(() => TickTimeline.builder<string>().phase('a', 1.5), RangeError);
   });
 });

@@ -51,6 +51,14 @@ public static class Scalar
     /// linear, above 1 starts slow, below 1 starts fast.</summary>
     public static float Pow01(float t, float exponent) => DeterministicMath.Pow(Clamp01(t), exponent);
 
+    /// <summary>A smooth ease in and out on [0, 1] (zero slope at both ends):
+    /// <c>c * c * (3 - 2 * c)</c> with <c>c = Clamp01(t)</c>.</summary>
+    public static float SmoothStep(float t)
+    {
+        var c = Clamp01(t);
+        return c * c * (3 - 2 * c);
+    }
+
     /// <summary><c>v &gt; 0 ? 1 : v &lt; 0 ? -1 : 0</c> as a float. Unlike
     /// <see cref="MathF.Sign(float)"/> it never throws: NaN gives 0.</summary>
     public static float Sign(float v) => v > 0 ? 1 : v < 0 ? -1 : 0;

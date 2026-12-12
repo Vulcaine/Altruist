@@ -51,6 +51,13 @@ export function pow01(t: number, exponent: number): number {
   return Math.pow(clamp01(t), exponent);
 }
 
+/** Smooth ease in and out on a clamped parameter (zero slope at both ends):
+ * `c * c * (3 - 2 * c)` with `c = clamp01(t)`. Mirrors C# `Scalar.SmoothStep`. */
+export function smoothstep(t: number): number {
+  const c = clamp01(t);
+  return c * c * (3 - 2 * c);
+}
+
 /** `v > 0 ? 1 : v < 0 ? -1 : 0` (NaN and ±0 give 0, unlike `Math.sign`, which returns NaN / -0).
  * Mirrors C# `Scalar.Sign`. */
 export function sign(v: number): number {

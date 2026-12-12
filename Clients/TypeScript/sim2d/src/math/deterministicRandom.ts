@@ -73,4 +73,17 @@ export class DeterministicRandom {
   chance(p: number): boolean {
     return this.next() < p;
   }
+
+  /** `min(count, total)` distinct integers of [0, total) in draw order (a partial Fisher–Yates over
+   * `0..total-1`: for each i, swap i with `i + nextUint() % (total - i)`). Draws once per pick.
+   * Mirrors C# `DeterministicRandom.PickDistinct`. */
+  pickDistinct(count: number, total: number): number[] {
+    const order = Array.from({ length: total }, (_, i) => i);
+    const picks = Math.max(0, Math.min(count, total));
+    for (let i = 0; i < picks; i++) {
+      const j = i + (this.nextUint() % (total - i));
+      [order[i], order[j]] = [order[j]!, order[i]!];
+    }
+    return order.slice(0, picks);
+  }
 }

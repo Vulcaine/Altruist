@@ -1,5 +1,5 @@
 {
-  "version": "0.10.1-beta",
+  "version": "0.10.2-beta",
   "capabilities": [
     {
       "spec": {
@@ -29,7 +29,7 @@
         ],
         "types": [],
         "config": [],
-        "example": "```bash\n# Option 1: the dotnet template (installs once, then works offline)\ndotnet new install Altruist.Templates\ndotnet new altruist -n MyServer\ncd MyServer\ndotnet run\n\n# Option 2: the CLI tool (installs the template for you if it is missing)\ndotnet tool install -g Altruist.CLI\naltruist create MyServer\ncd MyServer\naltruist run          # same as: dotnet run\n```\n\nThe project name must start with a letter and may contain letters, digits, `_` and `.`.\nThe template creates `Program.cs` (`await AltruistApplication.Run(args);`), `config.yml`\n(HTTP on 0.0.0.0:8080, a JSON WebSocket at `/ws`, an in-memory cache), `Portals/HelloPortal.cs`\nand `Http/HelloController.cs`. It references the packages Altruist, Altruist.Boot, Altruist.Socket and Altruist.Web."
+        "example": "```bash\n# Option 1: the dotnet template (installs once, then works offline)\ndotnet new install Altruist.Templates\ndotnet new altruist -n MyServer\ncd MyServer\ndotnet run\n\n# Option 2: the CLI tool (installs the template for you if it is missing)\ndotnet tool install -g Altruist.CLI --prerelease\naltruist create MyServer\ncd MyServer\naltruist run          # same as: dotnet run\n```\n\nThe project name must start with a letter and may contain letters, digits, `_` and `.`.\nThe template creates `Program.cs` (`await AltruistApplication.Run(args);`), `config.yml`\n(HTTP on 0.0.0.0:8080, a JSON WebSocket at `/ws`, an in-memory cache), `Portals/HelloPortal.cs`\nand `Http/HelloController.cs`. It references the packages Altruist, Altruist.Boot, Altruist.Socket and Altruist.Web."
       },
       "keyTypes": [],
       "services": [],
@@ -6065,7 +6065,7 @@
         },
         {
           "type": "Altruist.Gaming.ThreeD.NavMeshBuilder",
-          "summary": "Auto-generates a polygon nav-mesh from an `IWalkabilityGrid` + `ITerrainProvider`. The grid provides walkable/blocked per cell; the terrain provider gives Y per (X,Z). Walkable cells are greedy-meshed into rectangles to keep the polygon count low (a 512×512 cell map typically compresses to ~1–10k polys instead of ~262k tris), then adjacency is computed by scanning each rectangle's boundary cells. This is intentionally NOT a Recast clone — it can't represent overhangs or bridges that have walkable surfaces at the same XZ but different Y. For heightfield maps (Metin2-style) that's fine.",
+          "summary": "Auto-generates a polygon nav-mesh from an `IWalkabilityGrid` + `ITerrainProvider`. The grid provides walkable/blocked per cell; the terrain provider gives Y per (X,Z). Walkable cells are greedy-meshed into rectangles to keep the polygon count low (a 512×512 cell map typically compresses to ~1–10k polys instead of ~262k tris), then adjacency is computed by scanning each rectangle's boundary cells. This is intentionally NOT a Recast clone — it can't represent overhangs or bridges that have walkable surfaces at the same XZ but different Y. For heightfield maps that's fine.",
           "file": "Altruist/Gaming/Main/Core/3D/World/Navmesh/NavMeshBuilder.cs"
         },
         {

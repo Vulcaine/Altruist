@@ -63,4 +63,20 @@ public sealed class DeterministicRandom
 
     /// <summary>True with probability <paramref name="p"/>: <c>Next() &lt; p</c> (always draws).</summary>
     public bool Chance(double p) => Next() < p;
+
+    /// <summary><c>Min(count, total)</c> distinct integers of [0, total) in draw order (a partial
+    /// Fisher–Yates over <c>0..total-1</c>: for each i, swap i with <c>i + NextUInt() % (total - i)</c>).
+    /// Draws once per pick; the same picks as the TypeScript <c>pickDistinct</c>.</summary>
+    public int[] PickDistinct(int count, int total)
+    {
+        var order = new int[total];
+        for (var i = 0; i < total; i++) order[i] = i;
+        var picks = Math.Max(0, Math.Min(count, total));
+        for (var i = 0; i < picks; i++)
+        {
+            var j = i + (int)(NextUInt() % (uint)(total - i));
+            (order[i], order[j]) = (order[j], order[i]);
+        }
+        return order[..picks];
+    }
 }
