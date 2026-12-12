@@ -29,7 +29,7 @@ capabilities:
       dotnet run
 
       # Option 2: the CLI tool (installs the template for you if it is missing)
-      dotnet tool install -g Altruist.CLI
+      dotnet tool install -g Altruist.CLI --prerelease
       altruist create MyServer
       cd MyServer
       altruist run          # same as: dotnet run

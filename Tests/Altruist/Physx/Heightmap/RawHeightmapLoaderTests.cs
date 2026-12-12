@@ -1,65 +1,73 @@
+using System.Buffers.Binary;
+
 using Altruist.Physx.ThreeD;
 
 namespace Tests.Physx.Heightmap;
 
 public sealed class RawHeightmapLoaderTests
 {
-    private const int Width = 521;
-    private const int Height = 651;
-    private const float WorldWidth = 1024f;
-    private const float WorldDepth = 1280f;
-    private const float HeightScale = 0.005f;
+    private const int Width = 5;
+    private const int Height = 4;
+    private const float CellSizeX = 2f;
+    private const float CellSizeZ = 4f;
+    private const float HeightScale = 0.5f;
+
+    // Halfway between columns 1 and 2, and between rows 0 and 1.
+    private const float ProbeX = 3f;
+    private const float ProbeZ = 2f;
 
     [Fact]
-    public void LoadUInt16Heightmap_ShouldLoadJinnoFixtureWithExpectedDimensions()
+    public void LoadUInt16Heightmap_ShouldKeepDimensionsAndApplyTheHeightScale()
     {
-        var loader = new RawHeightmapLoader();
-
-        var heightfield = loader.LoadUInt16Heightmap(FixturePath(), Options(flipZ: true));
+        var heightfield = Load(flipZ: true);
 
         Assert.Equal(Width, heightfield.Width);
         Assert.Equal(Height, heightfield.Height);
-        Assert.Equal(WorldWidth / (Width - 1), heightfield.CellSizeX, precision: 6);
-        Assert.Equal(WorldDepth / (Height - 1), heightfield.CellSizeZ, precision: 6);
+        Assert.Equal(CellSizeX, heightfield.CellSizeX);
+        Assert.Equal(CellSizeZ, heightfield.CellSizeZ);
         Assert.Equal(1f, heightfield.HeightScale);
     }
 
     [Fact]
-    public void LoadUInt16Heightmap_ShouldFlipZAndScaleSamplesLikeUnityTerrainImport()
+    public void LoadUInt16Heightmap_ShouldReadTheLastRowFirstWhenZIsFlipped()
     {
-        var loader = new RawHeightmapLoader();
-        var heightfield = loader.LoadUInt16Heightmap(FixturePath(), Options(flipZ: true));
+        float height = Load(flipZ: true).SampleHeight(ProbeX, ProbeZ);
 
-        float height = heightfield.SampleHeight(localX: 296f, localZ: 903f);
-
-        Assert.InRange(height, 184.70f, 184.81f);
+        Assert.Equal(Ramp(column: 1.5f, row: 2.5f) * HeightScale, height, precision: 4);
     }
 
     [Fact]
-    public void LoadUInt16Heightmap_ShouldExposeDifferentHeightWhenZIsNotFlipped()
+    public void LoadUInt16Heightmap_ShouldKeepTheRowOrderWhenZIsNotFlipped()
     {
-        var loader = new RawHeightmapLoader();
-        var flipped = loader.LoadUInt16Heightmap(FixturePath(), Options(flipZ: true));
-        var unflipped = loader.LoadUInt16Heightmap(FixturePath(), Options(flipZ: false));
+        float height = Load(flipZ: false).SampleHeight(ProbeX, ProbeZ);
 
-        float flippedHeight = flipped.SampleHeight(localX: 296f, localZ: 903f);
-        float unflippedHeight = unflipped.SampleHeight(localX: 296f, localZ: 903f);
-
-        Assert.InRange(flippedHeight, 184.70f, 184.81f);
-        Assert.InRange(unflippedHeight, 166.30f, 166.42f);
-        Assert.True(flippedHeight - unflippedHeight > 18f);
+        Assert.Equal(Ramp(column: 1.5f, row: 0.5f) * HeightScale, height, precision: 4);
     }
 
-    private static RawHeightmapLoadOptions Options(bool flipZ) => new()
+    private static HeightfieldData Load(bool flipZ)
     {
-        Width = Width,
-        Height = Height,
-        CellSizeX = WorldWidth / (Width - 1),
-        CellSizeZ = WorldDepth / (Height - 1),
-        HeightScale = HeightScale,
-        FlipZ = flipZ,
-    };
+        using var stream = new MemoryStream(RampTerrain());
+        return new RawHeightmapLoader().LoadUInt16Heightmap(stream, new RawHeightmapLoadOptions
+        {
+            Width = Width,
+            Height = Height,
+            CellSizeX = CellSizeX,
+            CellSizeZ = CellSizeZ,
+            HeightScale = HeightScale,
+            FlipZ = flipZ,
+        });
+    }
 
-    private static string FixturePath()
-        => Path.Combine(AppContext.BaseDirectory, "Resources", "Heightmaps", "jinno_heightmap_521x651_u16.raw");
+    // Linear in both directions, so bilinear sampling is exact; steps above 255 use both bytes of a sample.
+    private static float Ramp(float column, float row) => 300f * column + 7f * row;
+
+    private static byte[] RampTerrain()
+    {
+        var bytes = new byte[Width * Height * sizeof(ushort)];
+        for (int row = 0; row < Height; row++)
+            for (int column = 0; column < Width; column++)
+                BinaryPrimitives.WriteUInt16LittleEndian(
+                    bytes.AsSpan((row * Width + column) * sizeof(ushort)), (ushort)Ramp(column, row));
+        return bytes;
+    }
 }

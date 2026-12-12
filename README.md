@@ -21,12 +21,22 @@ Measured with `Benchmarks/run.sh` (BenchmarkDotNet, .NET 9) on an Apple M1 Pro l
 ## Get Started
 
 ```bash
-dotnet tool install -g Altruist.CLI   # the `altruist` command
-altruist create MyGameServer          # a new server project
+dotnet tool install -g Altruist.CLI --prerelease   # the `altruist` command
+altruist create MyGameServer                       # a new server project
 cd MyGameServer && dotnet run
 ```
 
-Or add Altruist to an existing project with `dotnet add package Altruist`, or start from the template with `dotnet new install Altruist.Templates` and `dotnet new altruist`. The [docs](https://altruist-docs.vercel.app) walk through configuration, networking, persistence and the game systems.
+Or add Altruist to an existing project with `dotnet add package Altruist --prerelease`, or start from the template with `dotnet new install Altruist.Templates` and `dotnet new altruist`. The [docs](https://altruist-docs.vercel.app) walk through configuration, networking, persistence and the game systems.
+
+### Work with a coding agent (MCP)
+
+The CLI is also an MCP server, so a coding agent can look up what Altruist already has instead of rebuilding it:
+
+```bash
+claude mcp add altruist -- altruist mcp   # Claude Code; other MCP clients run the command `altruist mcp`
+```
+
+The agent can search the catalog of systems with their config keys, defaults and examples. With the [dashboard](Templates/Altruist.Templates/content/altruist-server/AGENTS.md#looking-at-the-running-server) turned on it can also inspect your running server: connections, rooms, worlds, stored rows and recent traffic. Any change it wants to make to the server is shown to you for approval first.
 
 ## Examples
 

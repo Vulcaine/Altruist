@@ -12,7 +12,7 @@ internal static class NavTestFixtures
     /// <summary>Build a walkability grid from an ASCII map. '.' = walkable,
     /// '#' = blocked, 'w' = water (also blocked by default). The first row
     /// in the array is grid Y=0 (top of the map). Cell scale defaults to 2
-    /// to mirror Metin2's server_attr layout.</summary>
+    /// (two world units per cell).</summary>
     public static IWalkabilityGrid GridFromAscii(string[] rows, int cellScale = 2, float baseX = 0, float baseY = 0)
     {
         if (rows == null || rows.Length == 0)

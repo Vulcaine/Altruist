@@ -18,7 +18,7 @@ namespace Tests.Gaming.World.Navmesh;
 public class NavMeshIntegrationTests
 {
     /// <summary>A 32×32 cell map with a wall, a moat, and a bridge — the
-    /// kind of topology a real Metin2 zone has.
+    /// kind of topology a real game zone has.
     ///
     /// Layout (top-down, '.' = walkable, '#' = wall, 'w' = water):
     /// <code>
