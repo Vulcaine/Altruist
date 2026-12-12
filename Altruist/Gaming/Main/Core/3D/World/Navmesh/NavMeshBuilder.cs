@@ -17,7 +17,7 @@ namespace Altruist.Gaming.ThreeD;
 ///
 /// This is intentionally NOT a Recast clone — it can't represent overhangs
 /// or bridges that have walkable surfaces at the same XZ but different Y.
-/// For heightfield maps (Metin2-style) that's fine.</summary>
+/// For heightfield maps that's fine.</summary>
 /// <remarks>
 /// Build once per zone (cost is O(cells)) and register the result with <see cref="INavMeshService.RegisterMesh"/>.
 /// Cell (x, y) of the grid maps to world X/Z; only <see cref="WalkabilityGrid"/> contributes a world origin

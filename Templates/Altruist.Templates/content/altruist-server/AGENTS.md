@@ -17,7 +17,7 @@ own handler, repository or auth.
 The Altruist CLI serves the catalog of these systems over MCP, with their config keys, defaults and examples:
 
 ```sh
-dotnet tool install -g Altruist.CLI
+dotnet tool install -g Altruist.CLI --prerelease
 claude mcp add altruist -- altruist mcp
 ```
 

@@ -4,6 +4,21 @@ All notable changes to the Altruist framework are documented in this file.
 
 ## [Unreleased]
 
+## [0.10.2-beta] - 2026-12-12
+
+Tick timelines and two numeric helpers for deterministic games, and install commands that work as written. No breaking changes.
+
+### Added
+- **`TickTimeline<TPhase>`** — a run of phases measured in whole ticks, built with `TickTimeline<TPhase>.Builder()` (`Phase`, `Repeat`); `At(tick)` says which phase and round a tick falls in and how much of it is done. The TypeScript twin in `sim2d` gives the same answer on every tick.
+- **`Scalar.SmoothStep` and `DeterministicRandom.PickDistinct`** — a smooth ease on [0, 1], and distinct integers drawn in a reproducible order, in C# and TypeScript.
+
+### Changed
+- **The README shows how to connect a coding agent** — `claude mcp add altruist -- altruist mcp`, and what the agent can see and change.
+- **The heightmap loader tests generate their own terrain** — they assert exact heights.
+
+### Fixed
+- **Install commands name the prerelease** — `dotnet tool install -g Altruist.CLI` and `dotnet add package Altruist` found no stable version and failed; the README, the project template and the catalog now pass `--prerelease`.
+
 ## [0.10.1-beta] - 2026-11-23
 
 Fixes from running a large 3D game on the framework. Two breaking changes: `AltruistEngine.CurrentTick` is replaced by the injected `IEngineFrameCounter`, and the zone managers take only the partition list.

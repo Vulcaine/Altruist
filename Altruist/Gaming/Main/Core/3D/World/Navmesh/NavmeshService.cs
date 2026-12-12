@@ -207,7 +207,7 @@ public sealed class NavMeshService : INavMeshService
     }
 
     /// <summary>Shared raycast: walks the segment in step-sized increments
-    /// (half a Metin2 cell), bails the moment a probe lands off-mesh OR in
+    /// (half a walkability cell), bails the moment a probe lands off-mesh OR in
     /// a poly that isn't a direct neighbor of the previous one. On failure,
     /// <paramref name="hit"/> holds the last on-mesh probe — callers can use
     /// it to clamp movement to an obstacle's edge.</summary>
