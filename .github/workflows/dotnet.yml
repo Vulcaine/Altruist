@@ -91,8 +91,9 @@ jobs:
 
   release:
     runs-on: ubuntu-latest
+    environment: nuget  # only main may deploy to it
     permissions:
-      contents: write  # pushes the version tag
+      contents: write  # pushes the version tag and creates the GitHub release
       id-token: write  # NuGet trusted publishing identifies the workflow by its OIDC token
     needs: [build]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -127,7 +128,7 @@ jobs:
       id: create_release
       env:
         VERSION: ${{ steps.version.outputs.VERSION }}
-        GH_TOKEN: ${{ secrets.ACTION_PAT }}
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         echo "📦 Creating GitHub release for $VERSION"
 

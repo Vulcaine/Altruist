@@ -6,6 +6,6 @@
     <RootNamespace>Altruist.Gaming.Questing</RootNamespace>
     <AssemblyName>Questing</AssemblyName>
     <PackageId>Altruist.Gaming.Questing</PackageId>
-    <Version>0.10.2-beta</Version>
+    <Version>0.10.3-beta</Version>
   </PropertyGroup>
 </Project>
