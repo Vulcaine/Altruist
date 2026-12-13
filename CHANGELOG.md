@@ -4,6 +4,14 @@ All notable changes to the Altruist framework are documented in this file.
 
 ## [Unreleased]
 
+## [0.10.3-beta] - 2026-12-13
+
+Security fixes. No breaking changes.
+
+### Security
+- **`@altruist/input` names an unknown gamepad in linear time** — a long, crafted gamepad id made `identifyPad` hang in a backtracking pattern. The names it returns are unchanged.
+- **The dashboard app builds with `css-what` 8.1.0** — earlier versions let a selector break out of its CSS rule (GHSA-4x64-245j-54h4). It is a build tool only; the served dashboard never contained it.
+
 ## [0.10.2-beta] - 2026-12-12
 
 Tick timelines and two numeric helpers for deterministic games, and install commands that work as written. No breaking changes.

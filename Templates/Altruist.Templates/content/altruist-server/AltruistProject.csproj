@@ -8,10 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Altruist" Version="0.10.2-beta" />
-    <PackageReference Include="Altruist.Boot" Version="0.10.2-beta" />
-    <PackageReference Include="Altruist.Socket" Version="0.10.2-beta" />
-    <PackageReference Include="Altruist.Web" Version="0.10.2-beta" />
+    <PackageReference Include="Altruist" Version="0.10.3-beta" />
+    <PackageReference Include="Altruist.Boot" Version="0.10.3-beta" />
+    <PackageReference Include="Altruist.Socket" Version="0.10.3-beta" />
+    <PackageReference Include="Altruist.Web" Version="0.10.3-beta" />
   </ItemGroup>
 
   <ItemGroup>
