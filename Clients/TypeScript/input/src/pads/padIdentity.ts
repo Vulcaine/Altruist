@@ -106,10 +106,15 @@ export function hasTouchpad(identity: PadIdentity): boolean {
   return identity.name === 'DualSense' || identity.name === 'DualSense Edge' || identity.name === 'DualShock 4';
 }
 
+/** The part in brackets that a browser adds: "(STANDARD GAMEPAD Vendor: 054c Product: 0ce6)". */
+const BROWSER_DECORATION = /standard gamepad|vendor:/i;
+
 /** Human product name from an unknown id ("Wireless Gamepad"), without browser decorations. */
 function productName(id: string): string {
+  // Two steps, because one pattern for both the brackets and their content backtracks in quadratic time.
+  const decoration = id.match(/\([^()]*\)/g)?.find((group) => BROWSER_DECORATION.test(group)) ?? '';
   return id
-    .replace(/\([^()]*(?:standard gamepad|vendor:)[^()]*\)/i, '')
+    .replace(decoration, '')
     .replace(/^\s*[0-9a-f]{1,4}-[0-9a-f]{1,4}-/i, '')
     .replace(/\s+/g, ' ')
     .trim()

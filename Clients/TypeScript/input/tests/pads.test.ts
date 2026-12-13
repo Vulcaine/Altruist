@@ -77,6 +77,21 @@ describe('controller detection', () => {
     assert.equal(identifyPad('8BitDo SN30 Pro (Vendor: 2dc8 Product: 6101)').brand, null);
   });
 
+  it('names an unknown pad without what the browser adds', () => {
+    assert.equal(identifyPad('Arcade Stick (STANDARD GAMEPAD Vendor: 1234 Product: 5678)').name, 'Arcade Stick');
+    assert.equal(identifyPad('Arcade Stick (v2) (Vendor: 1234 Product: 5678) (Vendor: 9)').name, 'Arcade Stick (v2) (Vendor: 9)');
+    assert.equal(identifyPad('Arcade Stick (v2)').name, 'Arcade Stick (v2)');
+    assert.equal(identifyPad('1234-5678-Arcade  Stick').name, 'Arcade Stick');
+    assert.equal(identifyPad('(Standard Gamepad)').name, 'Gamepad');
+  });
+
+  it('names a long hostile id in linear time', () => {
+    const hostile = `(${'vendor:'.repeat(200_000)}`;
+    const start = performance.now();
+    assert.equal(identifyPad(hostile).name, hostile.slice(0, 40));
+    assert.ok(performance.now() - start < 2000);
+  });
+
   it('DualSense, DualSense Edge and DualShock 4 have a readable touchpad', () => {
     assert.ok(hasTouchpad(identifyPad('Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)')));
     assert.ok(hasTouchpad(identifyPad('054c-0df2-DualSense Edge Wireless Controller')));
